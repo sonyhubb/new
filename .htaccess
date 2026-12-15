@@ -1,0 +1,12 @@
+# Required for legacy PS4 Application Cache support
+AddType text/cache-manifest .manifest
+AddType application/javascript .js
+AddType application/octet-stream .bin .elf
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.manifest$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
